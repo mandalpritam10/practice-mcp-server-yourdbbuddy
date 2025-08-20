@@ -1,0 +1,32 @@
+some things you have to remember:-
+1. while making the .jar file(.\mvnw.cmd clean package -DskipTests)
+
+The error is occurring because you're using JDK 21 but trying to compile for Java 1.8 (Java 8). Let's fix this in your pom.xml file.
+<!--		updated-->
+		<maven.compiler.source>21</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+<!--		updated-->
+
+<!--			updated-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.13.0</version>
+				<configuration>
+					<source>21</source>
+					<target>21</target>
+					<release>21</release>
+				</configuration>
+			</plugin>
+<!--			updated-->
+
+2. for working of STDIO, console logging and banner mode should be disabled
+
+spring.application.name=mcpfordbbuddy
+spring.main.web-application-type=none
+spring.main.banner-mode=off
+logging.pattern.console=
+
+spring.ai.mcp.server.name=mcpdbbuddy
+spring.ai.mcp.server.version=0.0.1
